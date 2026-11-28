@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Российские Авиакомпании — Полный Справочник</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a2234;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --text-primary: #e5e7eb;
+    --text-secondary: #9ca3af;
+    --border: #1f2937;
+    --glow: rgba(59, 130, 246, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgShift 20s ease-in-out infinite;
+}
+
+@keyframes bgShift {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+}
+
+header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 5%;
+    background: rgba(10, 14, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    -webkit-text-fill-color: white;
+    box-shadow: 0 0 20px var(--glow);
+}
+
+nav ul { display: flex; gap: 30px; list-style: none; }
+nav a { color: var(--text-secondary); text-decoration: none; transition: color 0.3s ease; }
+nav a:hover { color: var(--accent-hover); }
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.stats { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; }
+
+.stat {
+    text-align: center;
+    padding: 20px 30px;
+    background: rgba(26, 34, 52, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px var(--glow);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label { color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px; }
+
+section { padding: 80px 5%; max-width: 1600px; margin: 0 auto; }
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #ffffff, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle { color: var(--text-secondary); margin-bottom: 50px; font-size: 1.1rem; }
+
+.airlines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.airline-card {
+    background: linear-gradient(135deg, rgba(26, 34, 52, 0.8), rgba(17, 24, 39, 0.8));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.airline-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 20px 50px var(--glow);
+}
+
+.emblem {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+}
+
+.emblem img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.airline-card:hover .emblem {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.airline-name { font-size: 1.3rem; font-weight: 700; text-align: center; margin-bottom: 8px; }
+.airline-iata { text-align: center; color: var(--accent); font-size: 0.9rem; margin-bottom: 15px; font-weight: 600; }
+.airline-brief { color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin-bottom: 15px; }
+
+.card-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.tag {
+    padding: 4px 12px;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: var(--accent-hover);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    max-width: 1000px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+}
+
+.modal::-webkit-scrollbar { width: 8px; }
+.modal::-webkit-scrollbar-track { background: var(--bg-primary); }
+.modal::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+.close-btn {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 40px; height: 40px;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 50%;
+    color: #ef4444;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-emblem {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.modal-emblem img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.modal-title h2 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-title .iata-code { color: var(--accent); font-size: 1.1rem; font-weight: 600; }
+
+.modal-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    padding: 15px;
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+}
+
+.info-label { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.info-value { color: var(--text-primary); font-weight: 600; font-size: 1rem; }
+
+.modal-section { margin-bottom: 30px; }
+
+.modal-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--accent-hover);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-section h3::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--accent), #a855f7);
+    border-radius: 2px;
+}
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.fleet-item {
+    padding: 15px;
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.fleet-item:hover { border-color: var(--accent); transform: translateX(5px); }
+.fleet-name { font-weight: 600; margin-bottom: 5px; color: var(--text-primary); }
+.fleet-count { color: var(--text-secondary); font-size: 0.85rem; }
+
+.hubs-list, .destinations-list { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hub-chip {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(168, 85, 247, 0.2));
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.dest-chip {
+    padding: 6px 14px;
+    background: rgba(17, 24, 39, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.description { color: var(--text-secondary); line-height: 1.8; font-size: 1rem; }
+
+footer { padding: 40px 5%; text-align: center; border-top: 1px solid var(--border); color: var(--text-secondary); margin-top: 60px; }
+footer p { margin-bottom: 10px; }
+
+@media (max-width: 768px) {
+    nav ul { gap: 15px; font-size: 0.9rem; }
+    .modal { padding: 25px; }
+    .modal-header { flex-direction: column; text-align: center; }
+    .modal-title h2 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✈</div>
+        <span>АвиаРФ</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#airlines">Авиакомпании</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Российские Авиакомпании</h1>
+    <p>Полный справочник по всем авиакомпаниям России: флот, хабы, маршрутная сеть</p>
+    <div class="stats">
+        <div class="stat"><div class="stat-number">25+</div><div class="stat-label">Авиакомпаний</div></div>
+        <div class="stat"><div class="stat-number">1000+</div><div class="stat-label">Самолётов</div></div>
+        <div class="stat"><div class="stat-number">500+</div><div class="stat-label">Направлений</div></div>
+        <div class="stat"><div class="stat-number">150+</div><div class="stat-label">Аэропортов</div></div>
+    </div>
+</section>
+
+<section id="airlines">
+    <h2 class="section-title">Все авиакомпании России</h2>
+    <p class="section-subtitle">Нажмите на карточку, чтобы узнать о флоте, хабах и направлениях</p>
+    <div class="airlines-grid" id="airlinesGrid"></div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<footer>
+    <p><strong>АвиаРФ</strong> — справочник о российских авиакомпаниях</p>
+    <p>Данные актуальны на ноябрь 2026</p>
+</footer>
+
+<script>
+// Функция: создаёт логотип из URL + fallback если не загрузится
+function logo(url, fallbackText, gradient) {
+    const safeGrad = gradient.replace(/"/g, "'").replace(/'/g, "\\'");
+    return `<img src="${url}" alt="${fallbackText}"
+        onerror="this.outerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${safeGrad};border-radius:50%;color:white;font-weight:bold;font-size:32px;font-family:Arial\\'>${fallbackText}</div>'">`;
+}
+
+const airlines = [
+    {
+        name: "Аэрофлот", iata: "SU", code: "AFL",
+        brief: "Крупнейшая авиакомпания России",
+        founded: "1923", alliance: "SkyTeam",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Logo_of_Aeroflot.svg/320px-Logo_of_Aeroflot.svg.png", "АФ", "linear-gradient(135deg,#0033a0,#0055cc)"),
+        description: "ПАО «Аэрофлот — Российские авиалинии» — флагман и крупнейшая авиакомпания России. Основана в 1923 году. Входит в альянс SkyTeam. Главный хаб — Шереметьево (Москва).",
+        fleet: [
+            { name: "Airbus A350-900", count: "10" },
+            { name: "Airbus A330-300", count: "22" },
+            { name: "Airbus A321", count: "45" },
+            { name: "Airbus A320", count: "68" },
+            { name: "Boeing 777-300ER", count: "22" },
+            { name: "Boeing 737-800", count: "36" },
+            { name: "Sukhoi Superjet 100", count: "40" },
+            { name: "МС-21-300", count: "12" }
+        ],
+        hubs: ["Шереметьево (SVO)", "Пулково (LED)", "Кольцово (SVX)", "Емельяново (KJA)"],
+        destinations: ["Москва", "Санкт-Петербург", "Сочи", "Калининград", "Екатеринбург", "Новосибирск", "Казань", "Владивосток", "Мурманск", "Минеральные Воды", "Дубай", "Стамбул", "Пекин", "Бангкок", "Дели", "Ташкент", "Ереван", "Баку", "Минск"]
+    },
+    {
+        name: "Россия", iata: "FV", code: "SDM",
+        brief: "Дочерняя компания Аэрофлота",
+        founded: "1935", alliance: "SkyTeam",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Airline_Russia_logo.svg/320px-Airline_Russia_logo.svg.png", "РФ", "linear-gradient(135deg,#c8102e,#ff3355)"),
+        description: "АО «Авиакомпания «Россия»» — вторая по величине авиакомпания России, дочерняя структура Аэрофлота. Выполняет регулярные и чартерные рейсы.",
+        fleet: [
+            { name: "Airbus A319", count: "25" },
+            { name: "Airbus A320", count: "35" },
+            { name: "Airbus A321", count: "18" },
+            { name: "Boeing 777-300ER", count: "12" },
+            { name: "Boeing 737-800", count: "20" },
+            { name: "Sukhoi Superjet 100", count: "30" }
+        ],
+        hubs: ["Пулково (LED)", "Внуково (VKO)", "Домодедово (DME)", "Кольцово (SVX)"],
+        destinations: ["Санкт-Петербург", "Москва", "Симферополь", "Сочи", "Анапа", "Геленджик", "Калининград", "Мурманск", "Архангельск", "Екатеринбург", "Ростов-на-Дону", "Анталья", "Дубай", "Ереван"]
+    },
+    {
+        name: "S7 Airlines", iata: "S7", code: "SBI",
+        brief: "Крупнейший частный перевозчик",
+        founded: "1957", alliance: "oneWorld",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/S7_Airlines_Logo.svg/320px-S7_Airlines_Logo.svg.png", "S7", "linear-gradient(135deg,#00a651,#7ed957)"),
+        description: "АО «Авиакомпания «Сибирь»» (S7 Airlines) — крупнейшая частная авиакомпания России. Штаб-квартира в Толмачёво (Новосибирск).",
+        fleet: [
+            { name: "Airbus A321neo", count: "28" },
+            { name: "Airbus A320neo", count: "35" },
+            { name: "Airbus A320", count: "25" },
+            { name: "Embraer 170", count: "10" },
+            { name: "Boeing 737-800", count: "30" }
+        ],
+        hubs: ["Толмачёво (OVB)", "Домодедово (DME)", "Иркутск (IKT)"],
+        destinations: ["Новосибирск", "Москва", "Иркутск", "Красноярск", "Владивосток", "Хабаровск", "Якутск", "Петропавловск-Камчатский", "Бангкок", "Пхукет", "Дубай"]
+    },
+    {
+        name: "Уральские авиалинии", iata: "U6", code: "SVR",
+        brief: "Крупный региональный перевозчик",
+        founded: "1993", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ural_Airlines_Logo.svg/320px-Ural_Airlines_Logo.svg.png", "УА", "linear-gradient(135deg,#ff6b00,#ffa500)"),
+        description: "АО «Уральские авиалинии» — одна из крупнейших российских авиакомпаний. Штаб-квартира в Екатеринбурге. Основной хаб — Кольцово.",
+        fleet: [
+            { name: "Airbus A321", count: "20" },
+            { name: "Airbus A320", count: "28" },
+            { name: "Airbus A319", count: "12" },
+            { name: "Airbus A330", count: "5" },
+            { name: "Sukhoi Superjet 100", count: "10" }
+        ],
+        hubs: ["Кольцово (SVX)", "Жуковский (ZIA)", "Уфа (UFA)"],
+        destinations: ["Екатеринбург", "Москва", "Сочи", "Симферополь", "Санкт-Петербург", "Калининград", "Минеральные Воды", "Анапа", "Душанбе", "Ереван", "Баку", "Анталья"]
+    },
+    {
+        name: "Utair", iata: "UT", code: "UTA",
+        brief: "Крупный перевозчик с вертолётным парком",
+        founded: "1967", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/UTair_logo.svg/320px-UTair_logo.svg.png", "UT", "linear-gradient(135deg,#0052a5,#0085ca)"),
+        description: "АО «Utair» — одна из крупнейших авиакомпаний России. Основной хаб — Внуково. Владеет одним из крупнейших вертолётных парков в мире.",
+        fleet: [
+            { name: "Boeing 737-800", count: "22" },
+            { name: "Boeing 737-500", count: "15" },
+            { name: "ATR 72-500", count: "12" },
+            { name: "ATR 42-500", count: "8" },
+            { name: "Sukhoi Superjet 100", count: "10" },
+            { name: "Ми-8 (вертолёты)", count: "280+" }
+        ],
+        hubs: ["Внуково (VKO)", "Рощино (TJM)", "Платов (ROV)", "Сургут (SGC)"],
+        destinations: ["Москва", "Сургут", "Нижневартовск", "Новый Уренгой", "Ноябрьск", "Ханты-Мансийск", "Тюмень", "Сочи", "Симферополь", "Калининград"]
+    },
+    {
+        name: "Nordwind Airlines", iata: "N4", code: "NWS",
+        brief: "Чартерный и регулярный перевозчик",
+        founded: "2008", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Nordwind_Airlines_Logo.svg/320px-Nordwind_Airlines_Logo.svg.png", "NW", "linear-gradient(135deg,#e31e24,#ff4757)"),
+        description: "ООО «Нордвинд» — российская авиакомпания, специализирующаяся на чартерных и регулярных перевозках. Основной хаб — Шереметьево.",
+        fleet: [
+            { name: "Boeing 777-300ER", count: "8" },
+            { name: "Boeing 777-200ER", count: "4" },
+            { name: "Boeing 737-800", count: "18" },
+            { name: "Airbus A330-200", count: "6" },
+            { name: "Airbus A330-300", count: "4" }
+        ],
+        hubs: ["Шереметьево (SVO)", "Пулково (LED)"],
+        destinations: ["Москва", "Санкт-Петербург", "Анталья", "Даламан", "Пхукет", "Гоа", "Хургада", "Дубай", "Куба", "Доминикана"]
+    },
+    {
+        name: "Red Wings", iata: "WZ", code: "RWY",
+        brief: "Перевозчик с упором на отечественную технику",
+        founded: "1993", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Red_Wings_Airlines_Logo.svg/320px-Red_Wings_Airlines_Logo.svg.png", "RW", "linear-gradient(135deg,#d31245,#ff2e63)"),
+        description: "АО «Ред Вингс» — российская авиакомпания, входящая в группу Ростеха. Активно внедряет российскую технику — SSJ-100, Ту-214, МС-21.",
+        fleet: [
+            { name: "Airbus A321", count: "12" },
+            { name: "Airbus A320", count: "8" },
+            { name: "Sukhoi Superjet 100", count: "18" },
+            { name: "Ту-214", count: "6" },
+            { name: "МС-21-300", count: "10" }
+        ],
+        hubs: ["Домодедово (DME)", "Пулково (LED)", "Платов (ROV)"],
+        destinations: ["Москва", "Санкт-Петербург", "Сочи", "Симферополь", "Калининград", "Минеральные Воды", "Махачкала", "Ереван", "Анталья", "Хургада"]
+    },
+    {
+        name: "NordStar", iata: "Y7", code: "TYA",
+        brief: "Авиакомпания Красноярского края",
+        founded: "2008", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/NordStar_logo.svg/320px-NordStar_logo.svg.png", "NS", "linear-gradient(135deg,#003d7a,#0066b3)"),
+        description: "АО «Северный ветер» (NordStar) — авиакомпания Красноярского края, входящая в группу «Норильский никель». Основной хаб — Алыкель (Норильск).",
+        fleet: [
+            { name: "Boeing 737-800", count: "12" },
+            { name: "Boeing 737-500", count: "6" },
+            { name: "ATR 42-500", count: "5" },
+            { name: "ATR 72-500", count: "3" }
+        ],
+        hubs: ["Алыкель (NSK)", "Емельяново (KJA)", "Толмачёво (OVB)"],
+        destinations: ["Норильск", "Красноярск", "Москва", "Новосибирск", "Санкт-Петербург", "Сочи", "Анапа", "Сургут", "Игарка", "Дудинка", "Хатанга"]
+    },
+    {
+        name: "Azimuth", iata: "A4", code: "AZO",
+        brief: "Региональный перевозчик Юга России",
+        founded: "2017", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Azimuth_Airlines_logo.svg/320px-Azimuth_Airlines_logo.svg.png", "AZ", "linear-gradient(135deg,#ff6a00,#ee0979)"),
+        description: "АО «Азимут» — российский региональный перевозчик, базирующийся в аэропорту Платов (Ростов-на-Дону). Парк состоит из SSJ-100.",
+        fleet: [{ name: "Sukhoi Superjet 100", count: "18" }],
+        hubs: ["Платов (ROV)", "Пулково (LED)", "Кольцово (SVX)"],
+        destinations: ["Ростов-на-Дону", "Москва", "Санкт-Петербург", "Сочи", "Калининград", "Минеральные Воды", "Волгоград", "Астрахань", "Владикавказ", "Махачкала", "Ереван", "Тбилиси", "Баку"]
+    },
+    {
+        name: "Ikar", iata: "EZ", code: "KAR",
+        brief: "Чартерный и регулярный перевозчик",
+        founded: "1995", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Ikar_logo.svg/320px-Ikar_logo.svg.png", "IK", "linear-gradient(135deg,#1e3c72,#2a5298)"),
+        description: "ООО «Икар» — российский чартерный и регулярный перевозчик. Основной хаб — Кольцово и Шереметьево.",
+        fleet: [
+            { name: "Boeing 777-300ER", count: "4" },
+            { name: "Boeing 767-300ER", count: "6" },
+            { name: "Boeing 737-800", count: "10" },
+            { name: "Airbus A320", count: "8" },
+            { name: "Airbus A321", count: "6" }
+        ],
+        hubs: ["Кольцово (SVX)", "Шереметьево (SVO)", "Домодедово (DME)"],
+        destinations: ["Москва", "Екатеринбург", "Санкт-Петербург", "Анталья", "Гоа", "Пхукет", "Хургада", "Дубай", "Ташкент", "Самарканд"]
+    },
+    {
+        name: "Azur Air", iata: "ZF", code: "AZF",
+        brief: "Крупный чартерный перевозчик",
+        founded: "2014", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Azur_Air_Logo.svg/320px-Azur_Air_Logo.svg.png", "AZ", "linear-gradient(135deg,#0099cc,#00ccff)"),
+        description: "ООО «Азур Эйр» — чартерная авиакомпания, входящая в группу Anex Tour. Один из крупнейших чартерных перевозчиков России.",
+        fleet: [
+            { name: "Boeing 777-300ER", count: "8" },
+            { name: "Boeing 767-300ER", count: "10" },
+            { name: "Boeing 737-800", count: "12" },
+            { name: "Airbus A330-300", count: "5" }
+        ],
+        hubs: ["Домодедово (DME)", "Внуково (VKO)", "Шереметьево (SVO)"],
+        destinations: ["Анталья", "Даламан", "Пхукет", "Гоа", "Хургада", "Дубай", "Куба", "Доминикана", "Вьетнам", "Шри-Ланка"]
+    },
+    {
+        name: "Yamal", iata: "YC", code: "LLM",
+        brief: "Перевозчик Ямало-Ненецкого АО",
+        founded: "1997", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Yamal_Airlines_logo.svg/320px-Yamal_Airlines_logo.svg.png", "ЯМ", "linear-gradient(135deg,#004b87,#0077c8)"),
+        description: "АО «Ямал» — региональная авиакомпания, принадлежащая правительству ЯНАО. Основной хаб — Рощино (Тюмень).",
+        fleet: [
+            { name: "Sukhoi Superjet 100", count: "12" },
+            { name: "Boeing 737-800", count: "6" },
+            { name: "ATR 72-500", count: "4" },
+            { name: "ATR 42-500", count: "3" }
+        ],
+        hubs: ["Рощино (TJM)", "Сургут (SGC)", "Новый Уренгой (NUX)"],
+        destinations: ["Тюмень", "Москва", "Салехард", "Новый Уренгой", "Ноябрьск", "Надым", "Сургут", "Нижневартовск", "Ханты-Мансийск", "Санкт-Петербург", "Сочи"]
+    },
+    {
+        name: "Yakutia Airlines", iata: "R3", code: "SYL",
+        brief: "Авиакомпания Республики Саха",
+        founded: "1992", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Yakutia_Airlines_Logo.svg/320px-Yakutia_Airlines_Logo.svg.png", "ЯК", "linear-gradient(135deg,#00a0e3,#0077b6)"),
+        description: "АО «Якутия» — региональная авиакомпания Республики Саха (Якутия). Штаб-квартира в Якутске.",
+        fleet: [
+            { name: "Sukhoi Superjet 100", count: "6" },
+            { name: "Boeing 737-800", count: "4" },
+            { name: "Ан-24", count: "5" },
+            { name: "Ан-26", count: "3" }
+        ],
+        hubs: ["Якутск (YKS)", "Хабаровск (KHV)", "Москва (DME)"],
+        destinations: ["Якутск", "Москва", "Хабаровск", "Владивосток", "Иркутск", "Красноярск", "Мирный", "Полярный", "Удачный", "Тикси"]
+    },
+    {
+        name: "Aurora", iata: "HZ", code: "SHU",
+        brief: "Перевозчик Дальнего Востока",
+        founded: "2014", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Aurora_Airlines_Logo.svg/320px-Aurora_Airlines_Logo.svg.png", "AU", "linear-gradient(135deg,#ff512f,#f09819)"),
+        description: "АО «Аврора» — региональная авиакомпания Дальнего Востока, дочерняя структура Аэрофлота. Штаб-квартира во Владивостоке.",
+        fleet: [
+            { name: "Airbus A319", count: "8" },
+            { name: "Airbus A320", count: "10" },
+            { name: "Airbus A330-300", count: "4" }
+        ],
+        hubs: ["Владивосток (VVO)", "Хабаровск (KHV)", "Южно-Сахалинск (UUS)", "Петропавловск-Камчатский (PKC)"],
+        destinations: ["Владивосток", "Хабаровск", "Южно-Сахалинск", "Петропавловск-Камчатский", "Магадан", "Якутск", "Пекин", "Токио", "Сеул"]
+    },
+    {
+        name: "Pobeda", iata: "DP", code: "PBD",
+        brief: "Лоукостер, дочка Аэрофлота",
+        founded: "2014", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pobeda_logo.svg/320px-Pobeda_logo.svg.png", "ПБ", "linear-gradient(135deg,#ff0066,#ff3385)"),
+        description: "АО «Победа» — российский лоукостер, дочерняя структура Аэрофлота. Основной хаб — Внуково.",
+        fleet: [
+            { name: "Boeing 737-800", count: "32" },
+            { name: "Boeing 737 MAX 8", count: "10" }
+        ],
+        hubs: ["Внуково (VKO)", "Кольцово (SVX)", "Пулково (LED)"],
+        destinations: ["Москва", "Санкт-Петербург", "Сочи", "Симферополь", "Калининград", "Екатеринбург", "Казань", "Минеральные Воды", "Нижний Новгород", "Самара", "Ереван", "Тбилиси", "Стамбул", "Дубай"]
+    },
+    {
+        name: "Angara", iata: "2G", code: "AGU",
+        brief: "Региональный перевозчик Восточной Сибири",
+        founded: "2011", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Angara_Airlines_logo.svg/320px-Angara_Airlines_logo.svg.png", "АГ", "linear-gradient(135deg,#00695c,#26a69a)"),
+        description: "АО «Ангара» — региональная авиакомпания, базирующаяся в Иркутске. Обслуживает местные линии Восточной Сибири.",
+        fleet: [
+            { name: "Ан-24", count: "10" },
+            { name: "Ан-26", count: "6" },
+            { name: "L-410", count: "8" },
+            { name: "Ми-8 (вертолёты)", count: "25" }
+        ],
+        hubs: ["Иркутск (IKT)", "Улан-Удэ (UUD)", "Якутск (YKS)"],
+        destinations: ["Иркутск", "Улан-Удэ", "Чита", "Братск", "Усть-Кут", "Киренск", "Нижнеангарск", "Северобайкальск"]
+    },
+    {
+        name: "KrasAvia", iata: "KV", code: "KJC",
+        brief: "Авиакомпания Красноярского края",
+        founded: "2014", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/KrasAvia_logo.svg/320px-KrasAvia_logo.svg.png", "КК", "linear-gradient(135deg,#c62828,#e53935)"),
+        description: "АО «КрасАвиа» — государственная авиакомпания Красноярского края. Выполняет местные перевозки по труднодоступным районам Сибири.",
+        fleet: [
+            { name: "L-410", count: "12" },
+            { name: "Ан-24", count: "8" },
+            { name: "Ан-26", count: "5" },
+            { name: "Ми-8 (вертолёты)", count: "40+" }
+        ],
+        hubs: ["Емельяново (KJA)", "Норильск (NSK)", "Хатанга (HTG)"],
+        destinations: ["Красноярск", "Норильск", "Дудинка", "Хатанга", "Игарка", "Подкаменная Тунгуска", "Ванавара", "Байкит", "Тура"]
+    },
+    {
+        name: "RusLine", iata: "7R", code: "RLU",
+        brief: "Региональный перевозчик",
+        founded: "1996", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/RusLine_Logo.svg/320px-RusLine_Logo.svg.png", "РЛ", "linear-gradient(135deg,#1976d2,#42a5f5)"),
+        description: "АО «РусЛайн» — российский региональный перевозчик. Основной хаб — Шереметьево. Парк из SSJ-100.",
+        fleet: [{ name: "Sukhoi Superjet 100", count: "14" }],
+        hubs: ["Шереметьево (SVO)", "Пулково (LED)", "Кольцово (SVX)"],
+        destinations: ["Москва", "Санкт-Петербург", "Казань", "Нижний Новгород", "Самара", "Уфа", "Пермь", "Ижевск", "Чебоксары", "Петрозаводск", "Сыктывкар", "Нарьян-Мар"]
+    },
+    {
+        name: "Severstal Air", iata: "D2", code: "SSF",
+        brief: "Региональный перевозчик Северо-Запада",
+        founded: "1997", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Severstal_Air_logo.svg/320px-Severstal_Air_logo.svg.png", "СА", "linear-gradient(135deg,#37474f,#607d8b)"),
+        description: "ООО «Северсталь» — региональная авиакомпания, базирующаяся в аэропорту Череповца.",
+        fleet: [
+            { name: "Airbus A320", count: "5" },
+            { name: "Boeing 737-500", count: "4" },
+            { name: "Ту-134А-3М", count: "2" }
+        ],
+        hubs: ["Череповец (CEE)", "Вологда (VGD)"],
+        destinations: ["Череповец", "Москва", "Санкт-Петербург", "Казань", "Сыктывкар", "Петрозаводск", "Минеральные Воды", "Сочи", "Калининград"]
+    },
+    {
+        name: "Chukotavia", iata: "T9", code: "ЧД",
+        brief: "Перевозчик Чукотки",
+        founded: "1962", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chukotavia_logo.svg/320px-Chukotavia_logo.svg.png", "ЧК", "linear-gradient(135deg,#006064,#00838f)"),
+        description: "ГУП Чукотского АО «Чукотское авиапредприятие» — обслуживает труднодоступные районы Крайнего Севера.",
+        fleet: [
+            { name: "Ан-26", count: "5" },
+            { name: "Ан-24", count: "3" },
+            { name: "Ан-74", count: "2" },
+            { name: "Ми-8 (вертолёты)", count: "18" }
+        ],
+        hubs: ["Анадырь (DYR)", "Певек (PWE)", "Билибино"],
+        destinations: ["Анадырь", "Певек", "Билибино", "Провидения", "Лаврентия", "Марково", "Беринговский", "Эгвекинот"]
+    },
+    {
+        name: "KhabAvia", iata: "K9", code: "KHF",
+        brief: "Авиакомпания Хабаровского края",
+        founded: "1953", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Khabarovsk_Airlines_logo.svg/320px-Khabarovsk_Airlines_logo.svg.png", "ХА", "linear-gradient(135deg,#283593,#3949ab)"),
+        description: "АО «Хабаровские авиалинии» — региональная авиакомпания Хабаровского края. Штаб-квартира в Хабаровске.",
+        fleet: [
+            { name: "L-410", count: "10" },
+            { name: "Ан-24", count: "4" },
+            { name: "Ан-26", count: "3" },
+            { name: "Ми-8 (вертолёты)", count: "20+" }
+        ],
+        hubs: ["Хабаровск (KHV)", "Николаевск-на-Амуре", "Советская Гавань"],
+        destinations: ["Хабаровск", "Николаевск-на-Амуре", "Советская Гавань", "Аян", "Чумикан", "Болонь", "Селихино"]
+    },
+    {
+        name: "Polar Airlines", iata: "PI", code: "RYL",
+        brief: "Перевозчик Якутии",
+        founded: "1929", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Polar_Airlines_logo.svg/320px-Polar_Airlines_logo.svg.png", "ПЛ", "linear-gradient(135deg,#0277bd,#039be5)"),
+        description: "АО «Полярные авиалинии» — старейшая региональная авиакомпания Якутии. Штаб-квартира в Якутске.",
+        fleet: [
+            { name: "Ан-24", count: "8" },
+            { name: "Ан-26", count: "5" },
+            { name: "Ми-8 (вертолёты)", count: "35+" }
+        ],
+        hubs: ["Якутск (YKS)", "Тикси (IKS)", "Черский (CYX)"],
+        destinations: ["Якутск", "Тикси", "Черский", "Чокурдах", "Среднеколымск", "Зырянка", "Батагай", "Жиганск"]
+    },
+    {
+        name: "Yenisei", iata: "E1", code: "YYY",
+        brief: "Региональный перевозчик Сибири",
+        founded: "2018", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Yenisei_Airlines_logo.svg/320px-Yenisei_Airlines_logo.svg.png", "ЕН", "linear-gradient(135deg,#455a64,#78909c)"),
+        description: "АО «Енисей» — региональная авиакомпания, базирующаяся в Красноярске.",
+        fleet: [
+            { name: "L-410", count: "8" },
+            { name: "Ан-24", count: "4" },
+            { name: "Ан-26", count: "3" }
+        ],
+        hubs: ["Емельяново (KJA)", "Норильск (NSK)"],
+        destinations: ["Красноярск", "Норильск", "Дудинка", "Хатанга", "Игарка", "Байкит", "Тура", "Ванавара", "Кызыл"]
+    },
+    {
+        name: "PskovAvia", iata: "94", code: "PSW",
+        brief: "Перевозчик Псковской области",
+        founded: "1997", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Pskovavia_logo.svg/320px-Pskovavia_logo.svg.png", "ПА", "linear-gradient(135deg,#6a1b9a,#8e24aa)"),
+        description: "ООО «Псковавиа» — региональная авиакомпания Псковской области.",
+        fleet: [
+            { name: "L-410", count: "5" },
+            { name: "Ан-2", count: "3" }
+        ],
+        hubs: ["Псков (PKV)", "Великие Луки"],
+        destinations: ["Псков", "Москва", "Санкт-Петербург", "Калининград", "Мурманск", "Архангельск", "Нарьян-Мар"]
+    },
+    {
+        name: "Kamchatka Aviation", iata: "—", code: "KMC",
+        brief: "Перевозчик Камчатки",
+        founded: "1992", alliance: "Нет",
+        logo: logo("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Kamchatka_Avialaini_logo.svg/320px-Kamchatka_Avialaini_logo.svg.png", "КЖ", "linear-gradient(135deg,#bf360c,#e64a19)"),
+        description: "АО «Камчатское авиационное предприятие» — обслуживает труднодоступные районы Камчатки.",
+        fleet: [
+            { name: "Ан-28", count: "6" },
+            { name: "Ми-8 (вертолёты)", count: "25+" }
+        ],
+        hubs: ["Петропавловск-Камчатский (PKC)", "Палана", "Оссора"],
+        destinations: ["Петропавловск-Камчатский", "Палана", "Оссора", "Тиличики", "Никольское", "Усть-Камчатск", "Соболево"]
+    }
+];
+
+function renderAirlines() {
+    const grid = document.getElementById('airlinesGrid');
+    grid.innerHTML = airlines.map((airline, index) => `
+        <div class="airline-card" onclick="openModal(${index})">
+            <div class="emblem">${airline.logo}</div>
+            <div class="airline-name">${airline.name}</div>
+            <div class="airline-iata">IATA: ${airline.iata} | ICAO: ${airline.code}</div>
+            <div class="airline-brief">${airline.brief}</div>
+            <div class="card-tags">
+                <span class="tag">🛫 ${airline.fleet.length} типов ВС</span>
+                <span class="tag">📍 ${airline.hubs.length} хабов</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function openModal(index) {
+    const airline = airlines[index];
+    document.getElementById('modalContent').innerHTML = `
+        <div class="modal-header">
+            <div class="modal-emblem">${airline.logo}</div>
+            <div class="modal-title">
+                <h2>${airline.name}</h2>
+                <div class="iata-code">IATA: ${airline.iata} | ICAO: ${airline.code}</div>
+            </div>
+        </div>
+        <div class="modal-info">
+            <div class="info-item"><div class="info-label">Основана</div><div class="info-value">${airline.founded}</div></div>
+            <div class="info-item"><div class="info-label">Альянс</div><div class="info-value">${airline.alliance}</div></div>
+            <div class="info-item"><div class="info-label">Типов ВС</div><div class="info-value">${airline.fleet.length}</div></div>
+            <div class="info-item"><div class="info-label">Хабов</div><div class="info-value">${airline.hubs.length}</div></div>
+        </div>
+        <div class="modal-section">
+            <h3>О компании</h3>
+            <p class="description">${airline.description}</p>
+        </div>
+        <div class="modal-section">
+            <h3>Воздушный флот</h3>
+            <div class="fleet-grid">
+                ${airline.fleet.map(f => `<div class="fleet-item"><div class="fleet-name">✈ ${f.name}</div><div class="fleet-count">Количество: ${f.count}</div></div>`).join('')}
+            </div>
+        </div>
+        <div class="modal-section">
+            <h3>Хаб-аэропорты</h3>
+            <div class="hubs-list">
+                ${airline.hubs.map(h => `<div class="hub-chip">🛬 ${h}</div>`).join('')}
+            </div>
+        </div>
+        <div class="modal-section">
+            <h3>Направления полётов</h3>
+            <div class="destinations-list">
+                ${airline.destinations.map(d => `<div class="dest-chip">📍 ${d}</div>`).join('')}
+            </div>
+        </div>
+    `;
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') closeModal();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+renderAirlines();
+</script>
+
+</body>
+</html>
